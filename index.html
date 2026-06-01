@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Mohammad" />
+  <title>VRCafe Takenlijst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- KOPTEKST -->
+  <header class="header">
+    <section class="header-inner">
+      <a href="#" class="logo">
+        <img src="assets/images/logo.png" alt="VRCafe Logo" class="logo-img" />
+        <span class="logo-text">Takenlijst</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu openen">&#9776;</button>
+    </section>
+  </header>
+
+  <main class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <h2 class="sidebar-title">Categorieën</h2>
+        <ul class="category-list">
+          <li>
+            <button class="cat-btn active" data-cat="all">
+              Alle taken <span class="cat-count" id="count-all">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="cat-btn" data-cat="work">
+              💼 Werk <span class="cat-count" id="count-work">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="cat-btn" data-cat="study">
+              📚 Studie <span class="cat-count" id="count-study">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="cat-btn" data-cat="gaming">
+              🎮 Games <span class="cat-count" id="count-gaming">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="cat-btn" data-cat="personal">
+              🙋 Persoonlijk <span class="cat-count" id="count-personal">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="cat-btn" data-cat="fitness">
+              🏋️ Fitness <span class="cat-count" id="count-fitness">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="content">
+
+      <section class="form-box">
+        <h2 class="form-title">Taak toevoegen</h2>
+        <form id="taskForm">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Wat moet je doen?"
+            maxlength="100"
+            required
+          />
+          <section class="form-row">
+            <select id="catSelect" class="cat-select">
+              <option value="work">💼 Werk</option>
+              <option value="study">📚 Studie</option>
+              <option value="gaming">🎮 Games</option>
+              <option value="personal">🙋 Persoonlijk</option>
+              <option value="fitness">🏋️ Fitness</option>
+            </select>
+            <button type="submit" class="add-btn">+ Toevoegen</button>
+          </section>
+        </form>
+      </section>
+
+      <section class="filters">
+        <button class="filter-btn active" data-filter="all">Alles</button>
+        <button class="filter-btn" data-filter="active">Actief</button>
+        <button class="filter-btn" data-filter="completed">Voltooid</button>
+      </section>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <p class="empty-msg" id="emptyMsg">Nog geen taken. Voeg er een toe!</p>
+
+    </section>
+
+  </main>
+
+  <!-- VOETTEKST -->
+  <footer class="footer">
+    <section class="footer-inner">
+
+      <section class="footer-brand">
+        <img src="assets/images/logo.png" alt="VRCafe Logo" class="footer-logo" />
+        <p>Eerste VR Café in Nederland</p>
+      </section>
+
+      <section class="footer-info">
+        <h3>Contact</h3>
+        <p>+31 (0)23 234 0606</p>
+        <p>info@vrcafehaarlem.nl</p>
+        <p>Stationsplein 68, Haarlem</p>
+      </section>
+
+      <section class="footer-info">
+        <h3>Openingstijden</h3>
+        <p>Maandag: Op aanvraag</p>
+        <p>Dinsdag: 10:00 – 22:00</p>
+        <p>Woensdag: 10:00 – 22:00</p>
+        <p>Donderdag: 10:00 – 22:00</p>
+        <p>Vrijdag: 10:00 – 22:00</p>
+        <p>Zaterdag: 10:00 – 22:00</p>
+        <p>Zondag: 10:00 – 20:00</p>
+      </section>
+
+      <section class="footer-info">
+        <h3>Locatie</h3>
+        <p>Stationsplein 68 - 2011 LM - Haarlem</p>
+        <a href="https://www.google.com/maps/place/VRcafe+Haarlem/@52.3868174,4.6379088,20z/data=!4m6!3m5!1s0x47c5ef269ff0658b:0x6202a892775b377!8m2!3d52.3867937!4d4.6381385!16s%2Fg%2F11h3dwrbw4?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+          <img src="assets/images/map.jpeg" alt="Kaart naar VRCafe Haarlem" class="map-img" />
+        </a>
+      </section>
+
+    </section>
+    <p class="footer-copy">&copy; 2026 VRCafe Haarlem. Alle rechten voorbehouden.</p>
+  </footer>
+
+  <script src="js/todo.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

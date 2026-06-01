@@ -1,0 +1,547 @@
+:root {
+  --primary:     #650d9b;
+  --secondary:   #fd3e81;
+  --accent:      #36f2aa;
+  --bg-main:     #18141a;
+  --bg-card:     #1e1921;
+  --purple-dark: #36004d;
+  --gray:        #363039;
+  --text:        #ffffff;
+  --text-muted:  rgba(255, 255, 255, 0.5);
+  --border:      rgba(255, 255, 255, 0.08);
+  --radius:      10px;
+}
+
+/* -- Reset -- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+button,
+input,
+select,
+.task-card,
+.cat-btn,
+.filter-btn
+{transition: all 0.2s ease;}
+
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+ul { list-style: none; }
+a  { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+input, select { font-family: inherit; font-size: inherit; }
+
+/* -- Koptekst -- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 56px;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 16px;
+  height: 100%;
+  background: var(--primary);
+  backdrop-filter: blur(10px);
+  border-radius: 0;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+  max-width: 120px;
+}
+
+.logo-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Hamburger */
+.menu-btn {
+  display: flex;
+  color: var(--text);
+  font-size: 1.4rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* -- Hoofdindeling -- */
+.layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  margin: 56px auto 0;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* -- Zijbalk -- */
+.sidebar {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: none;
+}
+
+.sidebar.open {
+  display: block;
+}
+
+.sidebar-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.cat-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.cat-btn.active {
+  background: rgba(54, 242, 170, 0.12);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cat-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--gray);
+  color: var(--text-muted);
+  padding: 1px 7px;
+  border-radius: 50px;
+  min-width: 22px;
+  text-align: center;
+}
+
+.cat-btn.active .cat-count {
+  background: var(--accent);
+  color: var(--bg-main);
+}
+
+/* -- Hoofdinhoud -- */
+.content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* -- Taak toevoegen formulier -- */
+.form-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.form-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.task-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--gray);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.cat-select {
+  flex: 1;
+  padding: 11px 14px;
+  background: var(--gray);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+  transition: border-color 0.2s;
+}
+
+.cat-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.cat-select option {
+  background: var(--bg-card);
+}
+
+.add-btn {
+  padding: 11px 16px;
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.add-btn:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* -- Filters -- */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-main);
+}
+
+/* -- Takenlijst -- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.task-card {
+  animation: taskFadeIn 0.85s ease;
+}
+
+/* Categorie randkleuren */
+.task-card[data-cat="work"]     { border-left-color: #fd3e81; }
+.task-card[data-cat="study"]    { border-left-color: #36f2aa; }
+.task-card[data-cat="gaming"]   { border-left-color: #9b4dca; }
+.task-card[data-cat="personal"] { border-left-color: #f2c236; }
+.task-card[data-cat="fitness"]  { border-left-color: #ff6b35; }
+
+/* Voltooide taak */
+.task-card.done {
+  opacity: 0.55;
+  border-left-color: var(--gray) !important;
+}
+
+.task-check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gray);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.task-check:hover {
+  border-color: var(--accent);
+}
+
+.task-check.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-main);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.925rem;
+  font-weight: 500;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.task-card.done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: none;
+}
+
+.delete-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background: rgba(253, 62, 129, 0.15);
+  color: var(--secondary);
+}
+
+/* -- Lege melding -- */
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 40px 20px;
+  display: none;
+}
+
+.empty-msg.visible {
+  display: block;
+}
+
+/* -- Voettekst -- */
+.footer {
+  background: var(--purple-dark);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 24px;
+}
+
+.footer-brand,
+.footer-info {
+  min-width: 0;
+}
+
+.footer-logo {
+  height: 36px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.footer-info h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+.footer-info h3:hover {
+  color: var(--accent);
+}
+
+.footer-info p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.map-img {
+  width: 100%;
+  border-radius: var(--radius);
+  display: block;
+  transition: 0.3s ease;
+  border-right: 4px solid #fd3e81;
+  border-bottom: 4px solid #fd3e81;
+}
+
+.map-img:hover {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+
+.footer-copy {
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.edit-btn {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 0.8rem;
+
+  color: var(--text-muted);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.edit-btn:hover {
+  background: rgba(54, 242, 170, 0.15);
+  color: var(--accent);
+}
+
+@keyframes taskFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

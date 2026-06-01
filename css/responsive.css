@@ -1,0 +1,122 @@
+/* -- Tablet -- */
+@media (min-width: 768px) {
+  .header {
+    height: 60px;
+  }
+
+
+  .layout {
+    margin-top: 60px;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .form-box {
+    padding: 20px;
+  }
+
+  .task-badge {
+    display: inline-block;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 40px 24px 28px;
+  }
+
+  .footer-brand {
+    flex: 1.5;
+    min-width: 160px;
+  }
+
+  .footer-info {
+    flex: 1;
+    min-width: 130px;
+  }
+
+}
+
+/* -- Desktop -- */
+@media (min-width: 1024px) {
+
+  .header {
+    height: 64px;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .sidebar {
+    display: block;
+  }
+
+  .header-inner {
+    width: 70%;
+    align-items: flex-end;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .logo {
+    transform: translateY(50%);
+  }
+
+  .logo-img {
+    height: 48px;
+    max-width: 140px;
+  }
+
+  .logo-text {
+    font-size: 0.85rem;
+  }
+
+  .layout {
+    flex-direction: row;
+    max-width: 1200px;
+    margin: 88px auto 0;
+    padding: 32px 24px;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 112px;
+    display: block;
+  }
+
+  .sidebar .category-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cat-btn {
+    width: 100%;
+    border: none;
+  }
+
+  .cat-btn.active {
+    border: none;
+  }
+
+  .content {
+    gap: 20px;
+  }
+
+  .form-box {
+    padding: 24px;
+  }
+
+  .footer-inner {
+    padding: 48px 24px 36px;
+    gap: 40px;
+  }
+
+  .footer-logo {
+    height: 40px;
+  }
+}
