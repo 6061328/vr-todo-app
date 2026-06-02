@@ -73,12 +73,14 @@ input, select { font-family: inherit; font-size: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
+  
 }
 
 .logo-img {
-  height: 36px;
+  height: 46px;
   width: auto;
   max-width: 120px;
+  transform: translateY(50%);
 }
 
 .logo-text {
@@ -92,7 +94,7 @@ input, select { font-family: inherit; font-size: inherit; }
   border-radius: 4px;
 }
 
-/* Hamburger */
+/* Hamburgermenu */
 .menu-btn {
   display: flex;
   color: var(--text);

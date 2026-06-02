@@ -3,6 +3,11 @@
   .header {
     height: 60px;
   }
+  
+  .logo-img {
+    height: 58px;
+    max-width: 140px;
+  }
 
 
   .layout {
@@ -59,14 +64,7 @@
     border-radius: 0 0 14px 14px;
   }
 
-  .logo {
-    transform: translateY(50%);
-  }
-
-  .logo-img {
-    height: 48px;
-    max-width: 140px;
-  }
+  
 
   .logo-text {
     font-size: 0.85rem;
